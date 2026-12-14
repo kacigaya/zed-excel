@@ -38,9 +38,20 @@ Use absolute paths. The server does not know the project root.
 
 ## Install
 
-1. Install the **Excel** extension in Zed, or run `zed: install dev extension` and select this folder.
-2. On first use, the extension downloads `zed-excel-server` for your platform from the latest [GitHub release](https://github.com/kacigaya/zed-excel/releases).
-3. Enable the `excel` server in the Agent Panel settings.
+The extension is not in Zed's extension list, because Zed no longer accepts new MCP server extensions. Install it as a dev extension:
+
+1. Install Rust with [rustup](https://rustup.rs). Zed uses it to build the extension.
+2. Clone this repository:
+
+   ```sh
+   git clone https://github.com/kacigaya/zed-excel
+   ```
+
+3. In Zed, open the command palette and run `zed: install dev extension`. Select the `zed-excel` folder.
+4. On first use, the extension downloads `zed-excel-server` for your platform from the latest [GitHub release](https://github.com/kacigaya/zed-excel/releases).
+5. Open the Agent Panel settings and turn on the `excel` server.
+
+If the server does not start, run `zed: open log` and look for `excel`.
 
 To use your own build, set the binary path in `settings.json`:
 
