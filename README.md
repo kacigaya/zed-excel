@@ -53,6 +53,22 @@ The extension is not in Zed's extension list, because Zed no longer accepts new 
 
 If the server does not start, run `zed: open log` and look for `excel`.
 
+### Remote projects
+
+In a remote (SSH) project, Zed runs MCP servers on your local machine by default, so the server cannot see files on the remote host. To run it on the remote host, set `remote` in `settings.json`:
+
+```json
+{
+  "context_servers": {
+    "excel": { "remote": true, "settings": {} }
+  }
+}
+```
+
+The extension then downloads the server for the remote host's platform. Use paths that exist on the remote host.
+
+### Custom server build
+
 To use your own build, set the binary path in `settings.json`:
 
 ```json
