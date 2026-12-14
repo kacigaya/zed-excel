@@ -55,17 +55,30 @@ If the server does not start, run `zed: open log` and look for `excel`.
 
 ### Remote projects
 
-In a remote (SSH) project, Zed runs MCP servers on your local machine by default, so the server cannot see files on the remote host. To run it on the remote host, set `remote` in `settings.json`:
+In a remote (SSH) project, Zed runs MCP servers on your local machine by default, so the server cannot see files on the remote host. Zed's remote server cannot start MCP servers from extensions, so install the binary on the remote host and point Zed to it.
 
-```json
-{
-  "context_servers": {
-    "excel": { "remote": true, "settings": {} }
-  }
-}
-```
+1. On the remote host, download the server for its platform (this example is Linux arm64):
 
-The extension then downloads the server for the remote host's platform. Use paths that exist on the remote host.
+   ```sh
+   mkdir -p ~/.local/bin
+   curl -fsSL https://github.com/kacigaya/zed-excel/releases/latest/download/zed-excel-server-aarch64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.local/bin
+   ```
+
+2. In `settings.json`, set `remote` and the absolute path of the binary on the remote host:
+
+   ```json
+   {
+     "context_servers": {
+       "excel": {
+         "remote": true,
+         "command": "/home/you/.local/bin/zed-excel-server",
+         "args": []
+       }
+     }
+   }
+   ```
+
+Use paths that exist on the remote host when you ask the agent.
 
 ### Custom server build
 
