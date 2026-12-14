@@ -24,13 +24,33 @@ pub fn list_sheets(args: &Value) -> Result<String, String> {
 }
 
 pub fn preview(args: &Value) -> Result<String, String> {
+    render(args, 100)
+}
+
+pub fn export_markdown(args: &Value) -> Result<String, String> {
+    let mut output = path_arg(args)?.into_os_string();
+    output.push(".md");
+    let output = PathBuf::from(output);
+    let table = render(args, 10_000)?;
+    std::fs::write(&output, format!("{table}\n"))
+        .map_err(|e| format!("Cannot write {}: {e}", output.display()))?;
+    Ok(format!(
+        "Wrote {}. Open it in Zed and run `markdown: open preview`.",
+        output.display()
+    ))
+}
+
+fn render(args: &Value, default_max_rows: u64) -> Result<String, String> {
     let wb = load(&path_arg(args)?)?;
     let sheet = sheet_arg(&wb, args)?;
     let ((c1, r1), (c2, r2)) = match str_arg(args, "range") {
         Some(text) => parse_range(text)?,
         None => used_range(sheet).unwrap_or(((1, 1), (1, 1))),
     };
-    let max_rows = args.get("max_rows").and_then(Value::as_u64).unwrap_or(100) as usize;
+    let max_rows = args
+        .get("max_rows")
+        .and_then(Value::as_u64)
+        .unwrap_or(default_max_rows) as usize;
     let total = (r2 - r1 + 1) as usize;
     let shown = total.min(max_rows);
 
@@ -287,6 +307,28 @@ mod tests {
         let truncated = preview(&json!({"path": p, "max_rows": 1})).unwrap();
         assert!(truncated.ends_with("... 2 more rows omitted"));
         assert_eq!(list_sheets(&json!({"path": p})).unwrap(), "Sheet1  A1:D3");
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn exports_markdown_next_to_workbook() {
+        let dir = temp_dir();
+        let p = dir.join("book.xlsx");
+        let p = p.to_str().unwrap();
+        write_cells(&json!({"path": p, "cells": {"A1": "x", "A150": 1}})).unwrap();
+        let message = export_markdown(&json!({"path": p})).unwrap();
+        let output = dir.join("book.xlsx.md");
+        assert!(message.contains(output.to_str().unwrap()), "{message}");
+        let text = std::fs::read_to_string(&output).unwrap();
+        assert_eq!(
+            text,
+            format!("{}\n", render(&json!({"path": p}), 10_000).unwrap())
+        );
+        assert!(text.contains("| 150 | 1 |"));
+        assert!(
+            export_markdown(&json!({"path": dir.join("none.xlsx").to_str().unwrap()})).is_err()
+        );
+        assert!(!dir.join("none.xlsx.md").exists());
         let _ = std::fs::remove_dir_all(dir);
     }
 

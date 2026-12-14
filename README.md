@@ -25,6 +25,7 @@ to write cells.
 |---|---|---|
 | `excel_list_sheets` | `path` | Each sheet with its used range |
 | `excel_preview` | `path`, `sheet?`, `range?` (e.g. `A1:F50`), `max_rows?` (default 100) | Markdown table with column letters and row numbers. Formula cells show `value (=FORMULA)`. |
+| `excel_export_markdown` | `path`, `sheet?`, `range?`, `max_rows?` (default 10000) | Writes the table to `book.xlsx.md` next to the workbook. Open it in Zed and run `markdown: open preview` to see it in a tab. |
 | `excel_write_cells` | `path`, `sheet?`, `cells` (e.g. `{"A1": "Total", "B1": "=SUM(B2:B9)"}`) | Saves the workbook. Creates the file or sheet if missing. |
 
 Values in `cells`: a number or boolean keeps its type, `null` clears the cell, a string that starts with `=` is a formula, and any other string is text.
@@ -32,6 +33,7 @@ Values in `cells`: a number or boolean keeps its type, `null` clears the cell, a
 Example prompts:
 
 - "Preview /home/me/budget.xlsx"
+- "Export /home/me/budget.xlsx to Markdown"
 - "In /home/me/budget.xlsx, set B12 to =SUM(B2:B11)"
 
 Use absolute paths. The server does not know the project root.

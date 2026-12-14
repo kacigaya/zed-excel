@@ -68,6 +68,7 @@ fn call_tool(params: &Value) -> Value {
         "excel_list_sheets" => excel::list_sheets(&args),
         "excel_preview" => excel::preview(&args),
         "excel_write_cells" => excel::write_cells(&args),
+        "excel_export_markdown" => excel::export_markdown(&args),
         other => Err(format!("Unknown tool: {other}")),
     }))
     .unwrap_or_else(|_| Err("internal error while processing the workbook".to_string()));
@@ -107,6 +108,20 @@ fn tools() -> Value {
             }
         },
         {
+            "name": "excel_export_markdown",
+            "description": "Write a sheet range as a Markdown table to a file next to the workbook (book.xlsx -> book.xlsx.md), replacing that file. The user opens it in Zed with `markdown: open preview` to see the table in an editor tab. Export again after edits to refresh it.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "path": path,
+                    "sheet": sheet,
+                    "range": {"type": "string", "description": "A1-style range such as A1:F50. Defaults to the used range."},
+                    "max_rows": {"type": "integer", "minimum": 1, "default": 10000, "description": "Maximum data rows to write. Defaults to 10000."}
+                },
+                "required": ["path"]
+            }
+        },
+        {
             "name": "excel_write_cells",
             "description": "Write cell values and save the workbook. Numbers and booleans keep their type. null clears a cell. A string starting with '=' is a formula. Other strings are text. Creates the file or the sheet when missing. Keeps existing content and formatting.",
             "inputSchema": {
@@ -137,7 +152,7 @@ mod tests {
         assert_eq!(init["result"]["serverInfo"]["name"], "zed-excel-server");
 
         let list = handle(&json!({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})).unwrap();
-        assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 3);
+        assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 4);
 
         let call = handle(&json!({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "excel_list_sheets", "arguments": {"path": "/nonexistent/x.xlsx"}}})).unwrap();
         assert_eq!(call["id"], 3);
