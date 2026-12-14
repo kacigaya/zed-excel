@@ -16,4 +16,4 @@ cargo clippy -p zed-excel --target wasm32-wasip2 -- -D warnings
 
 ## Release
 
-Bump `version` in `extension.toml`, `Cargo.toml` and `server/Cargo.toml`, then push a `v<version>` tag. The release job builds `zed-excel-server.mcpb` from `mcpb/`, fills `version`, `identifier` and `fileSha256` in `server.json`, and publishes it to the MCP registry with `mcp-publisher` (GitHub OIDC).
+Bump `version` in `extension.toml`, `Cargo.toml`, `server/Cargo.toml`, `mcpb/manifest.json` and `server.json`, then push a `v<version>` tag. The release job builds `zed-excel-server.mcpb` from `mcpb/`, fills `version`, `identifier` and `fileSha256` in `server.json`, and publishes it to the MCP registry with `mcp-publisher` (GitHub OIDC).

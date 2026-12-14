@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "zed-excel-server",
   "display_name": "Excel",
-  "version": "0.0.0",
+  "version": "0.1.1",
   "description": "Preview and edit Excel .xlsx files: list sheets, show ranges as Markdown tables, and write cells.",
   "author": {
     "name": "Gaya KACI",
