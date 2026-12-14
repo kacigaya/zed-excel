@@ -74,9 +74,7 @@ To use your own build, set the binary path in `settings.json`:
 ```json
 {
   "context_servers": {
-    "excel": {
-      "command": { "path": "/path/to/zed-excel-server", "arguments": [] }
-    }
+    "excel": { "command": "/path/to/zed-excel-server", "args": [] }
   }
 }
 ```
