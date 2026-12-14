@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "zed-excel-server",
   "display_name": "Excel",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Preview and edit Excel .xlsx files: list sheets, show ranges as Markdown tables, and write cells.",
   "author": {
     "name": "Gaya KACI",
@@ -14,13 +14,19 @@
   },
   "homepage": "https://github.com/kacigaya/zed-excel",
   "license": "MIT",
-  "keywords": ["excel", "xlsx", "spreadsheet"],
+  "keywords": [
+    "excel",
+    "xlsx",
+    "spreadsheet"
+  ],
   "server": {
     "type": "binary",
     "entry_point": "server/launch.sh",
     "mcp_config": {
       "command": "sh",
-      "args": ["${__dirname}/server/launch.sh"],
+      "args": [
+        "${__dirname}/server/launch.sh"
+      ],
       "platform_overrides": {
         "win32": {
           "command": "${__dirname}/server/x86_64-pc-windows-msvc/zed-excel-server.exe",
@@ -30,11 +36,28 @@
     }
   },
   "tools": [
-    { "name": "excel_list_sheets", "description": "List the sheets of a workbook with each used range." },
-    { "name": "excel_preview", "description": "Show a sheet range as a Markdown table." },
-    { "name": "excel_write_cells", "description": "Write cell values and formulas, then save the workbook." }
+    {
+      "name": "excel_list_sheets",
+      "description": "List the sheets of a workbook with each used range."
+    },
+    {
+      "name": "excel_preview",
+      "description": "Show a sheet range as a Markdown table."
+    },
+    {
+      "name": "excel_export_markdown",
+      "description": "Write a sheet range as a Markdown table to a file next to the workbook."
+    },
+    {
+      "name": "excel_write_cells",
+      "description": "Write cell values and formulas, then save the workbook."
+    }
   ],
   "compatibility": {
-    "platforms": ["darwin", "linux", "win32"]
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
   }
 }

@@ -1516,14 +1516,14 @@ dependencies = [
 
 [[package]]
 name = "zed-excel"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "zed_extension_api",
 ]
 
 [[package]]
 name = "zed-excel-server"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "serde_json",
  "umya-spreadsheet",

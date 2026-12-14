@@ -7,11 +7,11 @@
     "url": "https://github.com/kacigaya/zed-excel",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/kacigaya/zed-excel/releases/download/v0.1.1/zed-excel-server.mcpb",
+      "identifier": "https://github.com/kacigaya/zed-excel/releases/download/v0.1.2/zed-excel-server.mcpb",
       "transport": {
         "type": "stdio"
       }

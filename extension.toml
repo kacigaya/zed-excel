@@ -1,6 +1,6 @@
 id = "excel"
 name = "Excel"
-version = "0.1.1"
+version = "0.1.2"
 schema_version = 1
 authors = ["Gaya KACI"]
 description = "Preview and edit Excel (.xlsx) files from the Zed Agent Panel."
