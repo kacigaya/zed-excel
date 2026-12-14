@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kacigaya/zed-excel",
+  "title": "Excel",
+  "description": "Preview and edit Excel .xlsx files: list sheets, show ranges, and write cells.",
+  "repository": {
+    "url": "https://github.com/kacigaya/zed-excel",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/kacigaya/zed-excel/releases/download/v0.1.1/zed-excel-server.mcpb",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

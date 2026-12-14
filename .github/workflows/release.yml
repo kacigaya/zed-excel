@@ -4,9 +4,6 @@ on:
   push:
     tags: ["v*"]
 
-permissions:
-  contents: write
-
 jobs:
   build:
     strategy:
@@ -48,10 +45,56 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
+          path: dist
           merge-multiple: true
+      - name: Build MCPB bundle and server.json
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p bundle/server
+          cp mcpb/launch.sh bundle/server/
+          for archive in dist/zed-excel-server-*; do
+            target="${archive#dist/zed-excel-server-}"
+            target="${target%.tar.gz}"
+            target="${target%.zip}"
+            mkdir -p "bundle/server/$target"
+            case "$archive" in
+              *.zip) unzip -q "$archive" -d "bundle/server/$target" ;;
+              *) tar -xzf "$archive" -C "bundle/server/$target" ;;
+            esac
+          done
+          jq --arg v "$version" '.version = $v' mcpb/manifest.json > bundle/manifest.json
+          (cd bundle && zip -qr ../dist/zed-excel-server.mcpb .)
+          sha="$(sha256sum dist/zed-excel-server.mcpb | cut -d' ' -f1)"
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/zed-excel-server.mcpb"
+          jq --arg v "$version" --arg url "$url" --arg sha "$sha" \
+            '.version = $v | .packages[0].identifier = $url | .packages[0].fileSha256 = $sha' \
+            server.json > server.tmp && mv server.tmp server.json
       - uses: softprops/action-gh-release@v2
         with:
-          files: zed-excel-server-*
+          files: dist/*
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
