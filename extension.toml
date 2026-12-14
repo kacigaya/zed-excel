@@ -1,0 +1,9 @@
+id = "excel"
+name = "Excel"
+version = "0.1.0"
+schema_version = 1
+authors = ["Gaya KACI"]
+description = "Preview and edit Excel (.xlsx) files from the Zed Agent Panel."
+repository = "https://github.com/kacigaya/zed-excel"
+
+[context_servers.excel]
