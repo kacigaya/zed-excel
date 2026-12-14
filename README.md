@@ -1,8 +1,23 @@
-# Excel for Zed
+<p align="center">
+  <img src="https://raw.githubusercontent.com/kacigaya/zed-excel/main/assets/zed-excel-logo.svg" alt="Excel for Zed logo" width="200">
+</p>
 
-Preview and edit Excel `.xlsx` files from the Zed Agent Panel.
+<h1 align="center">Excel for Zed</h1>
 
-Zed extensions cannot draw custom editors, so this extension adds an MCP server named `excel`. The agent uses its tools to show sheets as Markdown tables and to write cells.
+<p align="center">
+  <strong>Preview and edit Excel <code>.xlsx</code> files from the Zed Agent
+  Panel, through a small native MCP server.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kacigaya/zed-excel/actions/workflows/ci.yml"><img alt="CI status" src="https://shieldcn.dev/github/ci/kacigaya/zed-excel.svg?variant=secondary&amp;workflow=ci.yml"></a>
+  <a href="https://zed.dev/docs/extensions/mcp-extensions"><img alt="Zed MCP server extension" src="https://shieldcn.dev/badge/Zed-extension-084ccf.svg?variant=secondary&amp;logo=zedindustries"></a>
+  <a href="https://github.com/kacigaya/zed-excel/blob/main/LICENSE"><img alt="MIT License" src="https://shieldcn.dev/github/license/kacigaya/zed-excel.svg?variant=secondary"></a>
+</p>
+
+Zed extensions cannot draw custom editors, so this extension adds an MCP server
+named `excel`. The agent uses its tools to show sheets as Markdown tables and
+to write cells.
 
 ## Tools
 
