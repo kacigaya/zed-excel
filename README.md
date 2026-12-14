@@ -53,6 +53,10 @@ To use your own build, set the binary path in `settings.json`:
 }
 ```
 
+## Other MCP clients
+
+The server is listed in the [MCP registry](https://registry.modelcontextprotocol.io) as `io.github.kacigaya/zed-excel`. Each release also ships `zed-excel-server.mcpb`, a bundle with binaries for Linux, macOS and Windows.
+
 ## Limits
 
 - Only `.xlsx`. `.xls`, `.xlsm`, `.ods` and `.csv` are not supported.
@@ -68,7 +72,7 @@ cargo build -p zed-excel-server --release
 cargo build -p zed-excel --target wasm32-wasip2 --release
 ```
 
-Push a `v*` tag to build release binaries for Linux, macOS and Windows.
+Push a `v*` tag to build release binaries for Linux, macOS and Windows, attach the MCPB bundle, and publish `server.json` to the MCP registry.
 
 ## License
 
