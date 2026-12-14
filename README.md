@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://zed.dev/docs/extensions/mcp-extensions"><img alt="Zed MCP server extension" src="https://shieldcn.dev/badge/Zed-extension-084ccf.svg?variant=secondary&amp;logo=zedindustries"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.kacigaya%2Fzed-excel/versions/latest"><img alt="MCP Registry version" src="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%2Fio.github.kacigaya%252Fzed-excel%2Fversions%2Flatest&amp;query=%24.server.version&amp;label=MCP+Registry&amp;variant=secondary&amp;logo=modelcontextprotocol"></a>
   <a href="https://github.com/kacigaya/zed-excel/blob/main/LICENSE"><img alt="MIT License" src="https://shieldcn.dev/github/license/kacigaya/zed-excel.svg?variant=secondary"></a>
 </p>
 
