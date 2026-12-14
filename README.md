@@ -10,7 +10,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kacigaya/zed-excel/actions/workflows/ci.yml"><img alt="CI status" src="https://shieldcn.dev/github/ci/kacigaya/zed-excel.svg?variant=secondary&amp;workflow=ci.yml"></a>
   <a href="https://zed.dev/docs/extensions/mcp-extensions"><img alt="Zed MCP server extension" src="https://shieldcn.dev/badge/Zed-extension-084ccf.svg?variant=secondary&amp;logo=zedindustries"></a>
   <a href="https://github.com/kacigaya/zed-excel/blob/main/LICENSE"><img alt="MIT License" src="https://shieldcn.dev/github/license/kacigaya/zed-excel.svg?variant=secondary"></a>
 </p>
