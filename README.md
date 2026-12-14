@@ -1,0 +1,61 @@
+# Excel for Zed
+
+Preview and edit Excel `.xlsx` files from the Zed Agent Panel.
+
+Zed extensions cannot draw custom editors, so this extension adds an MCP server named `excel`. The agent uses its tools to show sheets as Markdown tables and to write cells.
+
+## Tools
+
+| Tool | Arguments | Result |
+|---|---|---|
+| `excel_list_sheets` | `path` | Each sheet with its used range |
+| `excel_preview` | `path`, `sheet?`, `range?` (e.g. `A1:F50`), `max_rows?` (default 100) | Markdown table with column letters and row numbers. Formula cells show `value (=FORMULA)`. |
+| `excel_write_cells` | `path`, `sheet?`, `cells` (e.g. `{"A1": "Total", "B1": "=SUM(B2:B9)"}`) | Saves the workbook. Creates the file or sheet if missing. |
+
+Values in `cells`: a number or boolean keeps its type, `null` clears the cell, a string that starts with `=` is a formula, and any other string is text.
+
+Example prompts:
+
+- "Preview /home/me/budget.xlsx"
+- "In /home/me/budget.xlsx, set B12 to =SUM(B2:B11)"
+
+Use absolute paths. The server does not know the project root.
+
+## Install
+
+1. Install the **Excel** extension in Zed, or run `zed: install dev extension` and select this folder.
+2. On first use, the extension downloads `zed-excel-server` for your platform from the latest [GitHub release](https://github.com/kacigaya/zed-excel/releases).
+3. Enable the `excel` server in the Agent Panel settings.
+
+To use your own build, set the binary path in `settings.json`:
+
+```json
+{
+  "context_servers": {
+    "excel": {
+      "command": { "path": "/path/to/zed-excel-server", "arguments": [] }
+    }
+  }
+}
+```
+
+## Limits
+
+- Only `.xlsx`. `.xls`, `.xlsm`, `.ods` and `.csv` are not supported.
+- Formulas are not calculated. A formula written by the server shows its value only after Excel or LibreOffice recalculates and saves the file.
+- Formatting is kept on save, but charts, images and pivot tables are not tested.
+- Zed plans to deprecate MCP server extensions in favor of the MCP registry.
+
+## Development
+
+```sh
+cargo test -p zed-excel-server
+cargo build -p zed-excel-server --release
+cargo build -p zed-excel --target wasm32-wasip2 --release
+```
+
+Push a `v*` tag to build release binaries for Linux, macOS and Windows.
+
+## License
+
+MIT
